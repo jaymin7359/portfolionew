@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jaymin Patel — portfolio
 
-## Getting Started
+A one-page portfolio for Jaymin Patel, built with Next.js and ready to deploy on Vercel. The layout follows a light bento page: browser frame, headline, expertise, selected work, process, project archive, services, and contact.
 
-First, run the development server:
+Content comes from the resume. Job titles, employers, a reading list, and a music playlist were not on it, so those cards use real expertise and projects instead.
+
+## Run it locally
 
 ```bash
+cd ~/jaymin-portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this folder to a Git repository of its own (not the musicians-league repo).
+2. In Vercel, import that repository. Framework preset: Next.js. No environment variables are required.
+3. Or, from this folder, run `npx vercel` and follow the prompts.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The address bar in the page chrome says `jayminpatel.tech`. That string is only a label. Change `siteLabel` in `lib/content.ts`, then attach the real domain in the Vercel project settings.
+
+To set the canonical URL used for link previews, add `NEXT_PUBLIC_SITE_URL` in Vercel, for example `https://jayminpatel.tech`.
+
+## Swap in a photo
+
+The photo beside the name is `public/portrait.jpg`, cropped to the face so it still reads at headline size. Replace that file to update it, and keep the same rounded-square size so the headline still lines up.
+
+## Edit the copy
+
+- Profile, projects, services, and tools: `lib/content.ts`
+- Layout and interactions: `components/portfolio.tsx`
+- Illustrations (map, book, project posters): `components/visuals.tsx`
